@@ -17,7 +17,9 @@ public class LoggingAspectV2 {
     }
 
 //    @After("allServiceMethodsPointCut()")
-//    @AfterReturning(value = "allServiceMethodsPointCut()", returning = "returnedObj")
+    //@AfterReturning will run only if the method completes successfully
+    //@AfterThrowing will run only if the method throws an exception
+    @AfterReturning(value = "allServiceMethodsPointCut()", returning = "returnedObj")
     public void afterServiceMethodCalls(JoinPoint joinPoint, Object returnedObj) {
         log.info("After returning advice method call, {}", joinPoint.getSignature());
         log.info("After returning returned value, {}", returnedObj);

@@ -29,6 +29,7 @@ public class ShipmentServiceImpl implements ShipmentService {
             log.info("Tracking the order...");
             Thread.sleep(500);
             throw new RuntimeException("Exception occurred during trackPackage");
+            //return "Order is in transit, orderId: "+orderId;
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
